@@ -19,3 +19,4 @@
 | D-16 | Python support is 3.12 and 3.13 (not 3.11/3.12 as in ARCHITECTURE.md section 1). | The pinned numpy 2.5.3 and scipy 1.18.1 declare Requires-Python >=3.12 (checked from package metadata). |
 | D-17 | IndONIA is the post-cutoff 4 Dec 2026 fixing and is labelled so everywhere. | No fixing on or before 30 Nov 2026 could be found. |
 | D-15 | `data/processed` files are reproducible from `data/raw` by `scripts/run_pipeline.py` (calls `build_processed`); a test checks the committed processed files equal a fresh conversion. | Provenance. |
+| D-18 | The TLP is calibrated to the PHEI AAA fair-yield spread over IGS (all AAA issuers), not to an illustrative bank funding curve. | Keeps every input sourced. Indonesia's KBMI 4 banks are rated idAAA, so the AAA curve is the closest public price of their term funding; its credit component makes it an upper bound for the liquidity premium. |

@@ -13,7 +13,7 @@ Funds transfer pricing (FTP) is the internal price a bank's treasury charges bus
 
 The repository is at [github.com/alfajr666/alm-yield-curve-ftp](https://github.com/alfajr666/alm-yield-curve-ftp). The executed notebook can be opened in [Colab](https://colab.research.google.com/github/alfajr666/alm-yield-curve-ftp/blob/main/notebooks/yield_curve_and_ftp.ipynb). Every figure quoted below is produced by the engine and stored in `outputs/summary.json`, or comes from the provenance table in `data/raw/SOURCES.md`.
 
-One input is illustrative and is flagged wherever it matters: the bank term-funding spreads that calibrate the liquidity premium. They are not disclosed numbers. The yield curve itself is built from real, sourced yields.
+Every market input is sourced. The one proxy worth flagging is the bank term-funding curve: no Indonesian bank publishes its funding cost by tenor, so the liquidity premium is calibrated to PHEI's fair-yield spread of AAA-rated bonds over the government curve on the same date. The large Indonesian banks are rated idAAA, so this is the market's price for AAA term funding, though it is a curve for all AAA issuers, not for banks alone.
 
 ## What the engine does
 
@@ -75,7 +75,7 @@ $$\text{TLP}(t) = a + b\,\ln(1+t).$$
 
 The logarithm makes the premium rise quickly at short tenors and flatten, which matches the intuition that the first year of tenor costs more liquidity than the twentieth. The engine calibrates $a$ and $b$ by ordinary least squares on $\ln(1+t)$.
 
-I did not find a bank disclosure of funding cost by tenor. The industry deposit rates by tenor that I did retrieve are not monotone (the 24-month rate is lower than the 3-month rate), so they cannot define a funding curve. The calibration therefore uses an illustrative spread file, and the result is labelled illustrative everywhere: $a$ = 3.9 bp and $b$ = 34.8 bp, giving a TLP of 28.0 bp at one year, 66.3 bp at five years and 87.4 bp at ten years. Margin levels below are conditional on this. The structural conclusions are not.
+I did not find a bank disclosure of funding cost by tenor. The industry deposit rates by tenor that I did retrieve are not monotone (the 24-month rate is lower than the 3-month rate), so they cannot define a funding curve. The calibration therefore uses the PHEI fair-yield table by rating for 30 November 2026, as reprinted in the BCA Sekuritas FI Daily Notes of 1 December 2026: the AAA spread over the government curve is 49 bp at one year, 53 bp at three, 60 bp at five, 68 bp at seven and 71 bp at ten. The fit gives $a$ = 37.2 bp and $b$ = 13.7 bp with a 2.2 bp RMSE, and a TLP of 46.8 bp at one year, 61.9 bp at five years and 70.2 bp at ten years. Two caveats. The AAA spread contains some credit premium as well as liquidity premium, so it is an upper-bound proxy for a pure TLP. And the table stops at one year, so the 3-month and 6-month premia (40 bp and 43 bp) are extrapolated from the fitted curve. The spread also moves: on 17 November the 10-year AAA spread was 53 bp.
 
 ## Matched-maturity FTP
 
@@ -98,34 +98,34 @@ w = w / w.sum()
 base, tlp = float(np.sum(w * fwd)), float(np.sum(w * tlp_fn(t_years)))
 ```
 
-A duration-based approximation, the par rate at the loan's Macaulay duration, gives 7.78% for the annuity against 7.82% from the full method. The annuity's Macaulay duration is 3.23 years against a 7-year contractual maturity.
+A duration-based approximation, the par rate at the loan's Macaulay duration, gives 7.81% for the annuity against 7.93% from the full method. The annuity's Macaulay duration is 3.23 years against a 7-year contractual maturity.
 
-On the 30 November curve, a 7-year amortizing loan has an FTP of 7.82% and a 7-year bullet loan of 8.10%. The amortizing loan is cheaper to fund by 28 bp because its average life is shorter and the curve slopes upward. A test asserts that ordering.
+On the 30 November curve, a 7-year amortizing loan has an FTP of 7.93% and a 7-year bullet loan of 8.16%. The amortizing loan is cheaper to fund by 22 bp because its average life is shorter and the curve slopes upward. A test asserts that ordering.
 
 ## Rate risk follows repricing, liquidity follows maturity
 
-A floating-rate loan is the case where the rule matters most. Its interest rate risk resets with the index, so the base rate should come from the repricing tenor. Its liquidity need lasts until contractual maturity, so the TLP should come from the maturity tenor. For a 5-year loan repricing every 3 months, the engine uses the 3-month rate of 6.45% as base and a 66 bp TLP, for an FTP of 7.11%. Taking the base from the 5-year tenor would give an FTP of 8.22%, an overstatement of 111 bp that would make floating loans look unprofitable for no economic reason.
+A floating-rate loan is the case where the rule matters most. Its interest rate risk resets with the index, so the base rate should come from the repricing tenor. Its liquidity need lasts until contractual maturity, so the TLP should come from the maturity tenor. For a 5-year loan repricing every 3 months, the engine uses the 3-month rate of 6.45% as base and a 62 bp TLP, for an FTP of 7.06%. Taking the base from the 5-year tenor would give an FTP of 8.18%, an overstatement of 111 bp that would make floating loans look unprofitable for no economic reason.
 
-Deposits get a credit rather than a charge. A 6-month term deposit is credited the simple-interest 6-month rate plus the 6-month TLP, 6.86% in total. Against the industry 6-month deposit rate of 5.6% that leaves 126 bp for the deposit-gathering unit. Current and savings accounts (CASA) are split: a core share, assumed at 60 percent, is credited at the 2-year tenor, and the remainder at overnight IndONIA. The resulting credit is 6.64%. The CASA customer rate is a proxy, the blended cost of funds above, because no CASA-only rate was retrieved, so the margin of 434 bp should be read as an order of magnitude. The core share and tenor are assumptions in `params.py`.
+Deposits get a credit rather than a charge. A 6-month term deposit is credited the simple-interest 6-month rate plus the 6-month TLP, 7.11% in total. Against the industry 6-month deposit rate of 5.6% that leaves 151 bp for the deposit-gathering unit. Current and savings accounts (CASA) are split: a core share, assumed at 60 percent, is credited at the 2-year tenor, and the remainder at overnight IndONIA. The resulting credit is 6.70%. The CASA customer rate is a proxy, the blended cost of funds above, because no CASA-only rate was retrieved, so the margin of 440 bp should be read as an order of magnitude. The core share and tenor are assumptions in `params.py`.
 
 | Product | Base | TLP (bp) | FTP | Customer rate | Margin (bp) |
 |---|---|---|---|---|---|
-| Bullet loan, 7Y | 7.60% | 49 | 8.10% | 8.90% | 80 |
-| Amortizing loan, 7Y | 7.41% | 41 | 7.82% | 8.90% | 108 |
-| Floating loan, 5Y, 3M reset | 6.45% | 66 | 7.11% | 8.90% | 179 |
-| Term deposit, 6M | 6.68% | 18 | 6.86% | 5.60% | 126 |
-| CASA (60% core) | 6.39% | 25 | 6.64% | 2.30% | 434 |
+| Bullet loan, 7Y | 7.60% | 55 | 8.16% | 8.90% | 74 |
+| Amortizing loan, 7Y | 7.41% | 52 | 7.93% | 8.90% | 97 |
+| Floating loan, 5Y, 3M reset | 6.45% | 62 | 7.06% | 8.90% | 184 |
+| Term deposit, 6M | 6.68% | 43 | 7.11% | 5.60% | 151 |
+| CASA (60% core) | 6.39% | 31 | 6.70% | 2.30% | 440 |
 
 ## A pooled rate misallocates risk
 
-The repository's case is a IDR 2,500 bn 7-year amortizing loan priced at 8.9%. Under a single pooled-rate FTP set at the 2.3% cost of funds, Corporate Banking reports a margin of 660 bp. Under matched-maturity FTP the loan carries a 7.82% transfer price (7.41% base plus 41 bp TLP) and the margin is 108 bp. If the pool rate is set instead at the 6-month deposit rate of 5.6%, the pooled margin is still 330 bp.
+The repository's case is a IDR 2,500 bn 7-year amortizing loan priced at 8.9%. Under a single pooled-rate FTP set at the 2.3% cost of funds, Corporate Banking reports a margin of 660 bp. Under matched-maturity FTP the loan carries a 7.93% transfer price (7.41% base plus 52 bp TLP) and the margin is 97 bp. If the pool rate is set instead at the 6-month deposit rate of 5.6%, the pooled margin is still 330 bp.
 
 The BI-Rate scenarios apply a parallel move to the short end, with full pass-through up to 1 year and exponential decay beyond, with a 5-year scale. This pass-through is an assumption, as is a 0.5 sensitivity of the pooled rate to the BI-Rate. For a +50 bp move, year-1 Corporate Banking margin changes by -6.25 bn under the pooled rate and 0.0 bn under matched FTP. Treasury's result changes by -6.32 bn under the pooled rate and -12.57 bn under matched FTP, unhedged. The bank-level change is -12.57 bn in both regimes: FTP moves margin between units but does not create it. A test asserts that the two units always sum to the bank total.
 
 ## Limitations
 
 - The IGSYC is a broker reproduction, and the 3-month and 6-month nodes are SRBI yields rather than Treasury bill yields. There is no 1-month node. No IDR swap curve is used, so SBN is the risk-free proxy.
-- The TLP calibration inputs are illustrative. The level of every FTP and margin in this post depends on them.
+- The TLP is calibrated to a market-wide AAA spread, not to a bank's own funding curve, and is extrapolated below one year. The level of every FTP and margin in this post depends on it.
 - Customer rates are industry or proxy values. The Bank Mandiri net interest margin appears at 3.9% for the 3Q26 quarter (bank-only, from a broker research note, a secondary source) and 4.43% for 9M26 year-to-date (from press coverage, also secondary). The period bases differ and were not reconciled, so neither feeds the engine.
 - Behavioural parameters (CASA core share and tenor, pass-through, pooled-rate sensitivity) are assumptions.
 - Year-1 case figures use the initial principal and ignore amortization during the year. Prepayment, credit spread and option costs are not modelled.

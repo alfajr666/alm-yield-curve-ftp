@@ -1,7 +1,7 @@
 {
   "project": "alm-yield-curve-ftp",
   "as_of": "2026-11-30",
-  "generated_at": "2026-12-08T03:12:12+00:00",
+  "generated_at": "2026-12-08T10:40:42+00:00",
   "units": {
     "idr": "IDR bn",
     "usd": "USD mn",
@@ -10,7 +10,7 @@
   "data_gaps": [
     "GAP-01: 1M money-market tenor not retrieved; curve starts at 3M (SRBI).",
     "GAP-02: 3M node is a BI SRBI secondary-market yield whose column label was ambiguous in the retrieved text; 6M node is the 20 Nov 2026 SRBI auction yield.",
-    "GAP-03: bank term-funding spreads are ILLUSTRATIVE (data/processed/illustrative_funding_spreads.csv); the TLP level is not a disclosed figure.",
+    "GAP-03: no bank-specific funding curve by tenor was found; the TLP is calibrated to the PHEI AAA fair-yield spread over IGS (all AAA issuers, 1Y-10Y, 30 Nov 2026). Below 1Y the fitted curve is extrapolated.",
     "GAP-04: IndONIA on or before 2026-11-30 not found; post-cutoff (4 Dec 2026) fixing used.",
     "GAP-05: BCA cost of funds / loan yield and BMRI/BBCA deposit rates by tenor not retrieved; BI industry rates (Aug 2026) used as customer-rate proxies.",
     "GAP-06: IGSYC taken from a broker reproduction (BCA Sekuritas), not from PHEI directly.",
@@ -91,12 +91,12 @@
     "max_forward_dec": 0.08154049394033461
   },
   "nss_params": {
-    "b0": 0.07588152837249233,
-    "b1": -0.011464534031149876,
-    "b2": -0.032642780876897266,
-    "b3": 0.034531876771712516,
-    "tau1": 1.3006196908381442,
-    "tau2": 1.9509295429737092
+    "b0": 0.07588152835422089,
+    "b1": -0.01146453408612655,
+    "b2": -0.03264278004933659,
+    "b3": 0.034531876381239154,
+    "tau1": 1.3006197089585523,
+    "tau2": 1.9509295701545635
   },
   "nss_sanity_checks": {
     "long_rate_positive": true,
@@ -104,7 +104,7 @@
     "tau_ordered_and_in_bounds": true,
     "humps_moderate": true
   },
-  "fit_rmse_bps": 1.279096660378183,
+  "fit_rmse_bps": 1.2790966605682808,
   "spline_interpolation_rmse_bps": 0.29589701972387045,
   "bootstrap_checks": {
     "max_par_repricing_error_bp_of_price": 2.8421709430404007e-12,
@@ -167,103 +167,103 @@
       30.0
     ],
     "tlp_bps": [
-      11.669631547592388,
-      18.01727415333319,
-      28.033111074177675,
-      42.14964035698394,
-      52.16547727782841,
-      66.28200656063467,
-      76.29784348147916,
-      87.38501554797044,
-      100.4302096851299,
-      109.89775739969943,
-      123.45722447755837
+      40.31608554763257,
+      42.822207781852185,
+      46.776575278683964,
+      52.34994323636599,
+      56.304310733197774,
+      61.8776786908798,
+      65.83204618771158,
+      70.20938910952684,
+      75.35978164222539,
+      79.09767826065807,
+      84.45111165926468
     ],
-    "status": "ILLUSTRATIVE: calibrated to illustrative_funding_spreads.csv (GAP-03)",
-    "a_bps": 3.9007448705269354,
-    "b_bps": 34.81564504692335,
-    "calibration_rmse_bps": 0.29722830783071424
+    "status": "SOURCED PROXY: PHEI AAA spread over IGS, 30 Nov 2026 (S14, GAP-03)",
+    "a_bps": 37.24883982417016,
+    "b_bps": 13.745616691129024,
+    "calibration_rmse_bps": 2.2231893077927483
   },
   "ftp_examples": [
     {
       "name": "Bullet loan, 7Y fixed",
       "tenor_years": 7.0,
       "amortization": "bullet",
-      "ftp_rate": 0.08097867128252367,
+      "ftp_rate": 0.08155932237863528,
       "base_rate": 0.07603768686729258,
-      "tlp_bps": 49.409844152310896,
+      "tlp_bps": 55.216355113427085,
       "customer_rate": 0.089,
-      "nim_contribution_bps": 80.21328717476322,
+      "nim_contribution_bps": 74.40677621364716,
       "side": "asset"
     },
     {
       "name": "Amortizing loan, 7Y fixed (annuity)",
       "tenor_years": 7.0,
       "amortization": "annuity",
-      "ftp_rate": 0.07822310697181277,
+      "ftp_rate": 0.07931469022920021,
       "base_rate": 0.07412637546738256,
-      "tlp_bps": 40.9673150443021,
+      "tlp_bps": 51.88314761817653,
       "customer_rate": 0.089,
-      "nim_contribution_bps": 107.76893028187226,
+      "nim_contribution_bps": 96.85309770799788,
       "side": "asset"
     },
     {
       "name": "Floating loan, 5Y maturity, 3M repricing",
       "tenor_years": 5.0,
       "amortization": "floating",
-      "ftp_rate": 0.07108139632287917,
+      "ftp_rate": 0.07064096353590368,
       "base_rate": 0.0644531956668157,
-      "tlp_bps": 66.28200656063467,
+      "tlp_bps": 61.8776786908798,
       "customer_rate": 0.089,
-      "nim_contribution_bps": 179.18603677120822,
+      "nim_contribution_bps": 183.59036464096312,
       "side": "asset"
     },
     {
       "name": "Term deposit, 6M",
       "tenor_years": 0.5,
       "amortization": "bullet",
-      "ftp_rate": 0.0685850274153333,
+      "ftp_rate": 0.0710655207781852,
       "base_rate": 0.06678329999999999,
-      "tlp_bps": 18.01727415333319,
+      "tlp_bps": 42.822207781852185,
       "customer_rate": 0.0559999999999999,
-      "nim_contribution_bps": 125.85027415333406,
+      "nim_contribution_bps": 150.65520778185308,
       "side": "liability"
     },
     {
       "name": "CASA (60% core at 2Y, rest overnight)",
       "tenor_years": 2.0,
       "amortization": "behavioural",
-      "ftp_rate": 0.06642291398675443,
+      "ftp_rate": 0.06703493215951735,
       "base_rate": 0.06389393556533539,
-      "tlp_bps": 25.289784214190362,
+      "tlp_bps": 31.409965941819593,
       "customer_rate": 0.023,
-      "nim_contribution_bps": 434.2291398675443,
+      "nim_contribution_bps": 440.3493215951735,
       "side": "liability"
     }
   ],
   "ftp_method_comparison_7y": {
     "bullet": {
       "macaulay_duration_years": 5.29070260231691,
-      "matched_forward_ftp_dec": 0.08097867128252367,
+      "matched_forward_ftp_dec": 0.08155932237863528,
       "matched_forward_base_dec": 0.07603768686729258,
-      "cashflow_zero_ftp_dec": 0.0808356801350044,
+      "cashflow_zero_ftp_dec": 0.08052621745477397,
       "cashflow_zero_base_dec": 0.07442389156302526,
-      "duration_par_approx_ftp_dec": 0.08200588985123024,
+      "duration_par_approx_ftp_dec": 0.08146576781388956,
       "duration_par_approx_base_dec": 0.07521296490068077,
       "pv_neutral_base_dec": 0.07603768686729252
     },
     "annuity": {
       "macaulay_duration_years": 3.226621784615815,
-      "matched_forward_ftp_dec": 0.07822310697181277,
+      "matched_forward_ftp_dec": 0.07931469022920021,
       "matched_forward_base_dec": 0.07412637546738256,
-      "cashflow_zero_ftp_dec": 0.07664374891775155,
+      "cashflow_zero_ftp_dec": 0.07722440001386316,
       "cashflow_zero_base_dec": 0.07170276450252046,
-      "duration_par_approx_ftp_dec": 0.07777535244788959,
+      "duration_par_approx_ftp_dec": 0.07807312164759461,
       "duration_par_approx_base_dec": 0.07236694029458503,
       "pv_neutral_base_dec": 0.07407271370651554
     }
   },
-  "floating_loan_wrong_base_ftp": 0.08219719769786298,
+  "floating_loan_wrong_base_ftp": 0.08175676491088749,
   "bi_rate": {
     "value": 0.06,
     "as_of": "2026-11-18"
@@ -286,95 +286,95 @@
     "macaulay_duration_years": 3.226621784615815,
     "matched_decomposition": {
       "base_rate_dec": 0.07412637546738256,
-      "tlp_dec": 0.0040967315044302096,
-      "ftp_dec": 0.07822310697181277
+      "tlp_dec": 0.005188314761817653,
+      "ftp_dec": 0.07931469022920021
     },
     "origination_margin_bn": {
       "pooled_corp_banking": 165.0,
-      "matched_corp_banking": 26.942232570468065,
-      "pooled_treasury": -111.68595544506758,
-      "matched_treasury": 26.37181198446435
+      "matched_corp_banking": 24.21327442699947,
+      "pooled_treasury": -117.88718885219733,
+      "matched_treasury": 22.899536720803194
     },
     "rows": [
       {
         "shock_bps": -50,
-        "funding_cost_dec": 0.06264798247786668,
+        "funding_cost_dec": 0.06512847584071858,
         "matched": {
-          "ftp_dec": 0.07822310697181277,
-          "corp_banking_margin_bn": 26.942232570468065,
-          "treasury_pnl_bn": 38.93781123486522,
-          "new_loan_ftp_dec": 0.07561033339347535
+          "ftp_dec": 0.07931469022920021,
+          "corp_banking_margin_bn": 24.21327442699947,
+          "treasury_pnl_bn": 35.46553597120406,
+          "new_loan_ftp_dec": 0.07669829289716357
         },
         "pooled": {
           "ftp_dec": 0.0205,
           "corp_banking_margin_bn": 171.24999999999997,
-          "treasury_pnl_bn": -105.3699561946667
+          "treasury_pnl_bn": -111.57118960179645
         },
-        "bank_total_bn": 65.88004380533329
+        "bank_total_bn": 59.67881039820353
       },
       {
         "shock_bps": -25,
-        "funding_cost_dec": 0.06516092053629675,
+        "funding_cost_dec": 0.06764141389914866,
         "matched": {
-          "ftp_dec": 0.07822310697181277,
-          "corp_banking_margin_bn": 26.942232570468065,
-          "treasury_pnl_bn": 32.655466088790035,
-          "new_loan_ftp_dec": 0.07691509838894386
+          "ftp_dec": 0.07931469022920021,
+          "corp_banking_margin_bn": 24.21327442699947,
+          "treasury_pnl_bn": 29.18319082512888,
+          "new_loan_ftp_dec": 0.07800486905191742
         },
         "pooled": {
           "ftp_dec": 0.02175,
           "corp_banking_margin_bn": 168.125,
-          "treasury_pnl_bn": -108.52730134074189
+          "treasury_pnl_bn": -114.72853474787165
         },
-        "bank_total_bn": 59.59769865925811
+        "bank_total_bn": 53.39646525212835
       },
       {
         "shock_bps": 0,
-        "funding_cost_dec": 0.06767438217802703,
+        "funding_cost_dec": 0.07015487554087893,
         "matched": {
-          "ftp_dec": 0.07822310697181277,
-          "corp_banking_margin_bn": 26.942232570468065,
-          "treasury_pnl_bn": 26.37181198446435,
-          "new_loan_ftp_dec": 0.07822310697181277
+          "ftp_dec": 0.07931469022920021,
+          "corp_banking_margin_bn": 24.21327442699947,
+          "treasury_pnl_bn": 22.899536720803194,
+          "new_loan_ftp_dec": 0.07931469022920021
         },
         "pooled": {
           "ftp_dec": 0.023,
           "corp_banking_margin_bn": 165.0,
-          "treasury_pnl_bn": -111.68595544506758
+          "treasury_pnl_bn": -117.88718885219733
         },
-        "bank_total_bn": 53.314044554932416
+        "bank_total_bn": 47.11281114780267
       },
       {
         "shock_bps": 25,
-        "funding_cost_dec": 0.07018836751214874,
+        "funding_cost_dec": 0.07266886087500064,
         "matched": {
-          "ftp_dec": 0.07822310697181277,
-          "corp_banking_margin_bn": 26.942232570468065,
-          "treasury_pnl_bn": 20.08684864916007,
-          "new_loan_ftp_dec": 0.07953436300593851
+          "ftp_dec": 0.07931469022920021,
+          "corp_banking_margin_bn": 24.21327442699947,
+          "treasury_pnl_bn": 16.61457338549891,
+          "new_loan_ftp_dec": 0.08062776028751029
         },
         "pooled": {
           "ftp_dec": 0.02425,
           "corp_banking_margin_bn": 161.875,
-          "treasury_pnl_bn": -114.84591878037185
+          "treasury_pnl_bn": -121.04715218750161
         },
-        "bank_total_bn": 47.02908121962813
+        "bank_total_bn": 40.82784781249838
       },
       {
         "shock_bps": 50,
-        "funding_cost_dec": 0.07270287664777582,
+        "funding_cost_dec": 0.07518337001062772,
         "matched": {
-          "ftp_dec": 0.07822310697181277,
-          "corp_banking_margin_bn": 26.942232570468065,
-          "treasury_pnl_bn": 13.800575810092377,
-          "new_loan_ftp_dec": 0.08084887033554314
+          "ftp_dec": 0.07931469022920021,
+          "corp_banking_margin_bn": 24.21327442699947,
+          "treasury_pnl_bn": 10.328300546431219,
+          "new_loan_ftp_dec": 0.08194408306568597
         },
         "pooled": {
           "ftp_dec": 0.0255,
           "corp_banking_margin_bn": 158.75,
-          "treasury_pnl_bn": -118.00719161943955
+          "treasury_pnl_bn": -124.20842502656932
         },
-        "bank_total_bn": 40.74280838056044
+        "bank_total_bn": 34.54157497343069
       }
     ],
     "hedge": {
@@ -387,112 +387,112 @@
       "pool_rate_dec": 0.0559999999999999,
       "origination_margin_bn": {
         "pooled_corp_banking": 82.50000000000024,
-        "matched_corp_banking": 26.942232570468065,
-        "pooled_treasury": -29.18595544506783,
-        "matched_treasury": 26.37181198446435
+        "matched_corp_banking": 24.21327442699947,
+        "pooled_treasury": -35.38718885219758,
+        "matched_treasury": 22.899536720803194
       },
       "rows": [
         {
           "shock_bps": -50,
-          "funding_cost_dec": 0.06264798247786668,
+          "funding_cost_dec": 0.06512847584071858,
           "matched": {
-            "ftp_dec": 0.07822310697181277,
-            "corp_banking_margin_bn": 26.942232570468065,
-            "treasury_pnl_bn": 38.93781123486522,
-            "new_loan_ftp_dec": 0.07561033339347535
+            "ftp_dec": 0.07931469022920021,
+            "corp_banking_margin_bn": 24.21327442699947,
+            "treasury_pnl_bn": 35.46553597120406,
+            "new_loan_ftp_dec": 0.07669829289716357
           },
           "pooled": {
             "ftp_dec": 0.053499999999999895,
             "corp_banking_margin_bn": 88.75000000000026,
-            "treasury_pnl_bn": -22.869956194666965
+            "treasury_pnl_bn": -29.07118960179672
           },
-          "bank_total_bn": 65.88004380533329
+          "bank_total_bn": 59.67881039820353
         },
         {
           "shock_bps": -25,
-          "funding_cost_dec": 0.06516092053629675,
+          "funding_cost_dec": 0.06764141389914866,
           "matched": {
-            "ftp_dec": 0.07822310697181277,
-            "corp_banking_margin_bn": 26.942232570468065,
-            "treasury_pnl_bn": 32.655466088790035,
-            "new_loan_ftp_dec": 0.07691509838894386
+            "ftp_dec": 0.07931469022920021,
+            "corp_banking_margin_bn": 24.21327442699947,
+            "treasury_pnl_bn": 29.18319082512888,
+            "new_loan_ftp_dec": 0.07800486905191742
           },
           "pooled": {
             "ftp_dec": 0.054749999999999896,
             "corp_banking_margin_bn": 85.62500000000026,
-            "treasury_pnl_bn": -26.027301340742145
+            "treasury_pnl_bn": -32.2285347478719
           },
-          "bank_total_bn": 59.59769865925811
+          "bank_total_bn": 53.39646525212835
         },
         {
           "shock_bps": 0,
-          "funding_cost_dec": 0.06767438217802703,
+          "funding_cost_dec": 0.07015487554087893,
           "matched": {
-            "ftp_dec": 0.07822310697181277,
-            "corp_banking_margin_bn": 26.942232570468065,
-            "treasury_pnl_bn": 26.37181198446435,
-            "new_loan_ftp_dec": 0.07822310697181277
+            "ftp_dec": 0.07931469022920021,
+            "corp_banking_margin_bn": 24.21327442699947,
+            "treasury_pnl_bn": 22.899536720803194,
+            "new_loan_ftp_dec": 0.07931469022920021
           },
           "pooled": {
             "ftp_dec": 0.0559999999999999,
             "corp_banking_margin_bn": 82.50000000000024,
-            "treasury_pnl_bn": -29.18595544506783
+            "treasury_pnl_bn": -35.38718885219758
           },
-          "bank_total_bn": 53.314044554932416
+          "bank_total_bn": 47.11281114780267
         },
         {
           "shock_bps": 25,
-          "funding_cost_dec": 0.07018836751214874,
+          "funding_cost_dec": 0.07266886087500064,
           "matched": {
-            "ftp_dec": 0.07822310697181277,
-            "corp_banking_margin_bn": 26.942232570468065,
-            "treasury_pnl_bn": 20.08684864916007,
-            "new_loan_ftp_dec": 0.07953436300593851
+            "ftp_dec": 0.07931469022920021,
+            "corp_banking_margin_bn": 24.21327442699947,
+            "treasury_pnl_bn": 16.61457338549891,
+            "new_loan_ftp_dec": 0.08062776028751029
           },
           "pooled": {
             "ftp_dec": 0.0572499999999999,
             "corp_banking_margin_bn": 79.37500000000024,
-            "treasury_pnl_bn": -32.34591878037211
+            "treasury_pnl_bn": -38.547152187501865
           },
-          "bank_total_bn": 47.02908121962813
+          "bank_total_bn": 40.82784781249838
         },
         {
           "shock_bps": 50,
-          "funding_cost_dec": 0.07270287664777582,
+          "funding_cost_dec": 0.07518337001062772,
           "matched": {
-            "ftp_dec": 0.07822310697181277,
-            "corp_banking_margin_bn": 26.942232570468065,
-            "treasury_pnl_bn": 13.800575810092377,
-            "new_loan_ftp_dec": 0.08084887033554314
+            "ftp_dec": 0.07931469022920021,
+            "corp_banking_margin_bn": 24.21327442699947,
+            "treasury_pnl_bn": 10.328300546431219,
+            "new_loan_ftp_dec": 0.08194408306568597
           },
           "pooled": {
             "ftp_dec": 0.0584999999999999,
             "corp_banking_margin_bn": 76.25000000000024,
-            "treasury_pnl_bn": -35.5071916194398
+            "treasury_pnl_bn": -41.70842502656955
           },
-          "bank_total_bn": 40.74280838056044
+          "bank_total_bn": 34.54157497343069
         }
       ]
     }
   },
   "highlights": {
     "zero_minus_par_10y_bps": 5.561321569838712,
-    "amortizing_minus_bullet_ftp_bps": -27.555643107109034,
+    "amortizing_minus_bullet_ftp_bps": -22.44632149435072,
     "zero_weighted_bias_annuity_bps": 24.236109648620996,
     "zero_weighted_bias_bullet_bps": 16.13795304267321,
     "floating_wrong_base_overstatement_bps": 111.15801374983802,
-    "case_matched_margin_bps": 107.76893028187226,
+    "case_matched_margin_bps": 96.85309770799788,
     "case_pooled_margin_bps": 660.0,
     "case_pooled_margin_6m_td_pool_bps": 330.00000000000097,
-    "case_treasury_carry_bps_matched": 105.4872479378574,
-    "treasury_funding_cost_dec": 0.06767438217802703,
+    "case_treasury_carry_bps_matched": 91.59814688321278,
+    "treasury_funding_cost_dec": 0.07015487554087893,
     "plus50_corp_banking_change_pooled_bn": -6.25,
     "plus50_corp_banking_change_matched_bn": 0.0,
-    "plus50_treasury_change_pooled_bn": -6.321236174371975,
-    "plus50_treasury_change_matched_bn": -12.571236174371974,
+    "plus50_treasury_change_pooled_bn": -6.32123617437199,
+    "plus50_treasury_change_matched_bn": -12.571236174371975,
     "plus50_bank_total_change_bn": -12.571236174371975,
-    "plus50_new_loan_ftp_change_bps": 26.257633637303684,
-    "pooled_vs_matched_origination_reclass_bn": 138.05776742953194
+    "plus50_new_loan_ftp_change_bps": 26.29392836485764,
+    "pooled_vs_matched_origination_reclass_bn": 140.78672557300052
   },
   "assumptions": {
     "casa_core_share": 0.6,

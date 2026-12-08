@@ -26,7 +26,7 @@ Fit by `scipy.optimize.least_squares` with bounds and 60 starts (seed 20261130) 
 
 ## 2. Term liquidity premium (`tlp.py`)
 
-$\text{TLP}(t) = a + b\ln(1+t)$, fitted by OLS on $x = \ln(1+t)$ to funding-spread points. **The points are illustrative** (DATA_GAPS GAP-03). TLP is floored at zero. Funding curve = zero curve + TLP.
+$\text{TLP}(t) = a + b\ln(1+t)$, fitted by OLS on $x = \ln(1+t)$ to funding-spread points. The points are the PHEI AAA fair-yield spreads over IGS at 1, 3, 5, 7 and 10 years on 30 Nov 2026 (SOURCES S14, DATA_GAPS GAP-03); below 1Y the fitted curve is extrapolated. TLP is floored at zero. Funding curve = zero curve + TLP.
 
 ## 3. FTP (`ftp.py`)
 

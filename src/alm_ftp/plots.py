@@ -100,7 +100,7 @@ def fig_tlp(res: dict) -> go.Figure:
             x=fs["tenor_years"],
             y=fs["funding_spread_bps"],
             mode="markers",
-            name="Illustrative funding spreads",
+            name="PHEI AAA spread over IGS, 30 Nov 2026",
             marker=dict(color=C_BAD, size=9),
         )
     )

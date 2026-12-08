@@ -28,7 +28,7 @@ PROCESSED_FILES = {
     "fr_bonds": "fr_benchmark_bonds_20261130.csv",
     "policy": "policy_and_fx.csv",
     "bank_metrics": "bank_metrics_q3_2026.csv",
-    "funding_spreads": "illustrative_funding_spreads.csv",
+    "funding_spreads": "funding_spreads_aaa_20261130.csv",
 }
 
 
@@ -62,6 +62,12 @@ def build_processed(raw_dir: Path, processed_dir: Path) -> None:
     bm.loc[is_pct, "value"] = bm.loc[is_pct, "value"] / 100.0
     bm.loc[is_pct, "unit"] = "dec"
     bm.to_csv(processed_dir / PROCESSED_FILES["bank_metrics"], index=False)
+    # Bank term-funding spread proxy: PHEI AAA fair yield minus IGS, as printed (bp).
+    rt = pd.read_csv(raw_dir / "phei_rating_fair_yields_20261130.csv")
+    fs = rt.assign(funding_spread_bps=rt["aaa_spread_bps"], rating="AAA")
+    fs[["tenor_years", "funding_spread_bps", "rating", "as_of", "source_id"]].to_csv(
+        processed_dir / PROCESSED_FILES["funding_spreads"], index=False
+    )
 
 
 def _read(processed_dir: str | Path, key: str, **kw) -> pd.DataFrame:
@@ -82,7 +88,7 @@ def load_inputs(processed_dir: str | Path | None = None) -> Dict[str, pd.DataFra
         "fr_bonds": _read(pdir, "fr_bonds"),
         "policy": _read(pdir, "policy"),
         "bank_metrics": _read(pdir, "bank_metrics"),
-        "funding_spreads": _read(pdir, "funding_spreads", comment="#"),
+        "funding_spreads": _read(pdir, "funding_spreads"),
     }
     IGSYCTable(rows=out["igsyc"].to_dict("records"))
     for key, model in (

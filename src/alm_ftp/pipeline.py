@@ -42,8 +42,9 @@ DATA_GAPS_SUMMARY = [
     "GAP-01: 1M money-market tenor not retrieved; curve starts at 3M (SRBI).",
     "GAP-02: 3M node is a BI SRBI secondary-market yield whose column label was ambiguous in "
     "the retrieved text; 6M node is the 20 Nov 2026 SRBI auction yield.",
-    "GAP-03: bank term-funding spreads are ILLUSTRATIVE (data/processed/"
-    "illustrative_funding_spreads.csv); the TLP level is not a disclosed figure.",
+    "GAP-03: no bank-specific funding curve by tenor was found; the TLP is calibrated to the "
+    "PHEI AAA fair-yield spread over IGS (all AAA issuers, 1Y-10Y, 30 Nov 2026). Below 1Y "
+    "the fitted curve is extrapolated.",
     "GAP-04: IndONIA on or before 2026-11-30 not found; post-cutoff (4 Dec 2026) fixing used.",
     "GAP-05: BCA cost of funds / loan yield and BMRI/BBCA deposit rates by tenor not retrieved; "
     "BI industry rates (Aug 2026) used as customer-rate proxies.",
@@ -270,7 +271,7 @@ def build_summary(res: dict) -> dict:
         "tlp_curve": {
             "tenors_years": [_f(t) for t in tlp_t],
             "tlp_bps": [_f(x) for x in tlp["fn"](tlp_t) * 1e4],
-            "status": "ILLUSTRATIVE: calibrated to illustrative_funding_spreads.csv (GAP-03)",
+            "status": "SOURCED PROXY: PHEI AAA spread over IGS, 30 Nov 2026 (S14, GAP-03)",
             "a_bps": _f(tlp["a_dec"] * 1e4),
             "b_bps": _f(tlp["b_dec"] * 1e4),
             "calibration_rmse_bps": _f(tlp["rmse_bps"]),

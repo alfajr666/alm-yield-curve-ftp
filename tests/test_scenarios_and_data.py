@@ -117,10 +117,15 @@ def test_every_source_id_in_data_has_a_sources_row():
     assert used and used <= ids_defined
 
 
-def test_illustrative_file_is_named_and_bannered():
-    f = ROOT / "data" / "processed" / "illustrative_funding_spreads.csv"
-    assert "illustrative" in f.name
-    assert f.read_text().splitlines()[0].startswith("# ILLUSTRATIVE")
+def test_funding_spreads_are_sourced_aaa_spreads():
+    raw = pd.read_csv(ROOT / "data" / "raw" / "phei_rating_fair_yields_20261130.csv")
+    fs = pd.read_csv(ROOT / "data" / "processed" / "funding_spreads_aaa_20261130.csv")
+    assert list(fs["funding_spread_bps"]) == list(raw["aaa_spread_bps"])
+    assert set(fs["source_id"]) == {"S14"}
+    # printed spreads agree with printed yields to within 1 bp of rounding
+    diff = (raw["aaa_pct"] - raw["igs_pct"]) * 100 - raw["aaa_spread_bps"]
+    assert diff.abs().max() <= 1.0 + 1e-9
+    assert not list((ROOT / "data" / "processed").glob("illustrative*"))
 
 
 def test_summary_contract(summary):

@@ -7,7 +7,7 @@ Project 1 of the ALM and Treasury portfolio. Bootstraps the Indonesian governmen
 
 Requires Python 3.12 or newer: the pinned numpy 2.5.3 and scipy 1.18.1 declare `Requires-Python >=3.12`.
 
-**Data warning.** Market curve inputs are sourced (see `data/raw/SOURCES.md`; the yield curve is a secondary reproduction of the PHEI IGSYC). The bank term-funding spreads that calibrate the TLP are **illustrative** (`data/processed/illustrative_funding_spreads.csv`), so the level of every FTP and margin is illustrative. See `docs/DATA_GAPS.md`.
+**Data warning.** Market curve inputs are sourced (see `data/raw/SOURCES.md`; the yield curve is a secondary reproduction of the PHEI IGSYC). The term liquidity premium is calibrated to PHEI's AAA fair-yield spread over the government curve on 30 Nov 2026 (`data/raw/phei_rating_fair_yields_20261130.csv`), a market-wide proxy for bank term funding because no bank publishes its funding curve by tenor. Behavioural parameters (CASA core share, BI-Rate pass-through) remain stated assumptions. See `docs/DATA_GAPS.md`.
 
 ## Layout
 
