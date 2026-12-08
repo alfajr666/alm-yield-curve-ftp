@@ -1,0 +1,39 @@
+{
+  "properties": {
+    "item": {
+      "title": "Item",
+      "type": "string"
+    },
+    "value": {
+      "title": "Value",
+      "type": "number"
+    },
+    "unit": {
+      "title": "Unit",
+      "type": "string"
+    },
+    "as_of": {
+      "format": "date",
+      "title": "As Of",
+      "type": "string"
+    },
+    "source_id": {
+      "title": "Source Id",
+      "type": "string"
+    },
+    "note": {
+      "default": "",
+      "title": "Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "item",
+    "value",
+    "unit",
+    "as_of",
+    "source_id"
+  ],
+  "title": "PolicyRow",
+  "type": "object"
+}

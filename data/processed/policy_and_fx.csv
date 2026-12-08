@@ -1,0 +1,6 @@
+item,value,unit,as_of,source_id,note
+BI-Rate,0.06,dec,2026-11-18,S07,Raised 25 bps at RDG 17-18 Nov 2026
+Deposit Facility,0.0525,dec,2026-11-18,S07,
+Lending Facility,0.0675,dec,2026-11-18,S07,
+IndONIA,0.055279499999999995,dec,2026-12-04,S08,POST-CUTOFF (4 Dec 2026) fixing; no fixing on or before 30 Nov 2026 found
+JISDOR,18392.0,IDR_per_USD,2026-11-30,S09,

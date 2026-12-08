@@ -1,0 +1,44 @@
+{
+  "properties": {
+    "series": {
+      "title": "Series",
+      "type": "string"
+    },
+    "coupon_dec": {
+      "exclusiveMaximum": 0.5,
+      "exclusiveMinimum": 0,
+      "title": "Coupon Dec",
+      "type": "number"
+    },
+    "maturity_date": {
+      "format": "date",
+      "title": "Maturity Date",
+      "type": "string"
+    },
+    "yield_dec": {
+      "exclusiveMaximum": 0.5,
+      "exclusiveMinimum": 0,
+      "title": "Yield Dec",
+      "type": "number"
+    },
+    "as_of": {
+      "format": "date",
+      "title": "As Of",
+      "type": "string"
+    },
+    "source_id": {
+      "title": "Source Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "series",
+    "coupon_dec",
+    "maturity_date",
+    "yield_dec",
+    "as_of",
+    "source_id"
+  ],
+  "title": "FRBondRow",
+  "type": "object"
+}

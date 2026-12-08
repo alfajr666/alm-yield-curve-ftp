@@ -1,0 +1,43 @@
+{
+  "properties": {
+    "entity": {
+      "title": "Entity",
+      "type": "string"
+    },
+    "metric": {
+      "title": "Metric",
+      "type": "string"
+    },
+    "value": {
+      "title": "Value",
+      "type": "number"
+    },
+    "unit": {
+      "title": "Unit",
+      "type": "string"
+    },
+    "period": {
+      "title": "Period",
+      "type": "string"
+    },
+    "basis": {
+      "title": "Basis",
+      "type": "string"
+    },
+    "source_id": {
+      "title": "Source Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "entity",
+    "metric",
+    "value",
+    "unit",
+    "period",
+    "basis",
+    "source_id"
+  ],
+  "title": "BankMetricRow",
+  "type": "object"
+}

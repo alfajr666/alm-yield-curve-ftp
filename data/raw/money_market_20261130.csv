@@ -1,0 +1,3 @@
+instrument,tenor_years,rate_pct,as_of,source_id,note
+SRBI 3M (secondary market),0.25,6.48,2026-11-30,S05,BI repo/SRBI secondary table; column header ambiguous in retrieved text (see SOURCES.md)
+SRBI 6M (primary auction weighted avg yield),0.5,6.67833,2026-11-20,S06,Series IDSR210527364S matures 2027-05-21; latest auction on or before cutoff that was retrievable

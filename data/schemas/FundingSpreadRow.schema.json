@@ -1,0 +1,21 @@
+{
+  "properties": {
+    "tenor_years": {
+      "exclusiveMinimum": 0,
+      "title": "Tenor Years",
+      "type": "number"
+    },
+    "funding_spread_bps": {
+      "exclusiveMaximum": 1000,
+      "minimum": 0,
+      "title": "Funding Spread Bps",
+      "type": "number"
+    }
+  },
+  "required": [
+    "tenor_years",
+    "funding_spread_bps"
+  ],
+  "title": "FundingSpreadRow",
+  "type": "object"
+}

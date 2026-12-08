@@ -1,0 +1,43 @@
+{
+  "properties": {
+    "instrument": {
+      "title": "Instrument",
+      "type": "string"
+    },
+    "tenor_years": {
+      "exclusiveMaximum": 1.0,
+      "exclusiveMinimum": 0,
+      "title": "Tenor Years",
+      "type": "number"
+    },
+    "rate_dec": {
+      "exclusiveMaximum": 0.5,
+      "exclusiveMinimum": 0,
+      "title": "Rate Dec",
+      "type": "number"
+    },
+    "as_of": {
+      "format": "date",
+      "title": "As Of",
+      "type": "string"
+    },
+    "source_id": {
+      "title": "Source Id",
+      "type": "string"
+    },
+    "note": {
+      "default": "",
+      "title": "Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "instrument",
+    "tenor_years",
+    "rate_dec",
+    "as_of",
+    "source_id"
+  ],
+  "title": "MoneyMarketRow",
+  "type": "object"
+}

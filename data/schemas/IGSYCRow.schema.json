@@ -1,0 +1,37 @@
+{
+  "properties": {
+    "tenor_years": {
+      "exclusiveMinimum": 0,
+      "title": "Tenor Years",
+      "type": "number"
+    },
+    "benchmark_series": {
+      "title": "Benchmark Series",
+      "type": "string"
+    },
+    "par_yield_dec": {
+      "exclusiveMaximum": 0.5,
+      "exclusiveMinimum": 0,
+      "title": "Par Yield Dec",
+      "type": "number"
+    },
+    "as_of": {
+      "format": "date",
+      "title": "As Of",
+      "type": "string"
+    },
+    "source_id": {
+      "title": "Source Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "tenor_years",
+    "benchmark_series",
+    "par_yield_dec",
+    "as_of",
+    "source_id"
+  ],
+  "title": "IGSYCRow",
+  "type": "object"
+}

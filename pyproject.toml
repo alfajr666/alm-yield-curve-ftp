@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alm-ftp"
+version = "0.1.0"
+description = "Yield curve bootstrap, term liquidity premium and funds transfer pricing for an Indonesian bank"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Gilang Fajar Wijayanto" }]
+dependencies = ["numpy", "pandas", "scipy", "plotly", "pydantic>=2", "pyyaml"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
